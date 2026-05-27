@@ -10,7 +10,7 @@ export const validateMovie = async (req: Request, res: Response, next: NextFunct
   if (!title || !releaseYear || !genre || !directorId) {
     return res.status(400).json({ error: "Missing required fields: title, releaseYear, genre, directorId" });
   }
-
+ 
   if (description && description.length > 255) {
     return res.status(400).json({ error: "Description must be at most 255 characters" });
   }
