@@ -8,7 +8,7 @@ export class InitSchema1779815773554 implements MigrationInterface {
         await queryRunner.query(`CREATE TABLE "movie" ("id" SERIAL NOT NULL, "title" character varying NOT NULL, "description" character varying(255) NOT NULL, "releaseYear" integer NOT NULL, "genre" character varying NOT NULL, "directorId" integer, CONSTRAINT "PK_cb3bb4d61cf764dc035cbedd422" PRIMARY KEY ("id"))`);
         await queryRunner.query(`ALTER TABLE "movie" ADD CONSTRAINT "FK_a32a80a88aff67851cf5b75d1cb" FOREIGN KEY ("directorId") REFERENCES "director"("id") ON DELETE CASCADE ON UPDATE NO ACTION`);
     }
-
+ 
     public async down(queryRunner: QueryRunner): Promise<void> {
         await queryRunner.query(`ALTER TABLE "movie" DROP CONSTRAINT "FK_a32a80a88aff67851cf5b75d1cb"`);
         await queryRunner.query(`DROP TABLE "movie"`);
