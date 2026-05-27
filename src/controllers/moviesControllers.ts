@@ -1,33 +1,79 @@
 import { Request, Response } from "express";
+import { AppDataSource } from "../database/dataSource";
+import { Movie } from "../models/movie";
 
-let movies: { id: number; title: string }[] = [];
+const movieRepository = AppDataSource.getRepository(Movie);
 
-// GET
-export const getMovies = (req: Request, res: Response) => {
+// GET /movies
+export const getMovies = async (req: Request, res: Response) => {
+  const movies = await movieRepository.find({ relations: { director: true } });
   res.json(movies);
 };
+// GET /movies/:id
+export const getMovieById = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const movie = await movieRepository.findOne({
+      where: { id: parseInt(id) },
+      relations: { director: true }
+    });
 
-// POST
-export const addMovie = (req: Request, res: Response) => {
-  const { title } = req.body;
-  const newMovie = { id: movies.length + 1, title };
-  movies.push(newMovie);
-  res.status(201).json(newMovie);
+    if (!movie) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    res.json(movie);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch movie" });
+  }
 };
+// POST /movies
+export const addMovie = async (req: Request, res: Response) => {
+  const { title, description, releaseYear, genre, directorId } = req.body;
 
-// PUT
-export const updateMovie = (req: Request, res: Response) => {
-  const { id } = req.params;
-  const { title } = req.body;
-  const movie = movies.find(m => m.id === parseInt(id));
-  if (!movie) return res.status(404).json({ message: "Filme não encontrado" });
-  movie.title = title;
-  res.json(movie);
+  const movie = movieRepository.create({
+    title,
+    description,
+    releaseYear,
+    genre,
+    director: { id: directorId }
+  });
+
+  await movieRepository.save(movie);
+  res.status(201).json(movie);
 };
+// PUT /movies/:id
+export const updateMovie = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const data = req.body;
 
-// DELETE
-export const deleteMovie = (req: Request, res: Response) => {
-  const { id } = req.params;
-  movies = movies.filter(m => m.id !== parseInt(id));
-  res.json({ message: "Filme removido com sucesso" });
+    const movie = await movieRepository.findOneBy({ id: parseInt(id) });
+    if (!movie) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    Object.assign(movie, data);
+    await movieRepository.save(movie);
+
+    res.json(movie);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to update movie" });
+  }
+};
+// DELETE /movies/:id
+export const deleteMovie = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const movie = await movieRepository.findOneBy({ id: parseInt(id) });
+
+    if (!movie) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    await movieRepository.remove(movie);
+    res.json({ message: "Movie deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ error: "Failed to delete movie" });
+  }
 };

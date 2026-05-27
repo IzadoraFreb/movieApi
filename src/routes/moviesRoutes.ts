@@ -1,18 +1,13 @@
 import { Router } from "express";
-import { getMovies, addMovie, updateMovie, deleteMovie } from "../controllers/moviesControllers";
+import { addMovie, getMovies, getMovieById, updateMovie, deleteMovie } from "../controllers/moviesControllers";
+import { validateMovie } from "../middlewares/validation";
 
 const router = Router();
 
-// GET → listar filmes
+router.post("/", validateMovie, addMovie);
 router.get("/", getMovies);
-
-// POST → adicionar filme
-router.post("/", addMovie);
-
-// PUT → atualizar filme
-router.put("/:id", updateMovie);
-
-// DELETE → remover filme
+router.get("/:id", getMovieById);
+router.put("/:id", validateMovie, updateMovie);
 router.delete("/:id", deleteMovie);
 
 export default router;

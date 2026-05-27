@@ -1,7 +1,8 @@
 import express, { Request, Response } from "express";
 import dotenv from "dotenv";
 import moviesRoutes from "./routes/moviesRoutes";
-
+import { AppDataSource } from "./database/dataSource";
+import directorRoutes from "./routes/directorRoutes";
 dotenv.config();
 const app = express();
 const PORT = 3000;
@@ -13,7 +14,16 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/movies", moviesRoutes);
+app.use("/directors", directorRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+AppDataSource.initialize()
+  .then(() => {
+    console.log("Database connected!");
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  })
+  .catch(error => console.error(error));
+
+
+
