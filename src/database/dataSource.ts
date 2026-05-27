@@ -15,5 +15,5 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME,
   synchronize: false, logging: true,
   entities: [Movie, Director],
-  migrations: ["src/migrations/*.ts"],
+  migrations: ["src/migrations/*.ts"], 
 });
