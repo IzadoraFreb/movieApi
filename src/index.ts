@@ -15,7 +15,7 @@ app.get("/", (req: Request, res: Response) => {
 
 app.use("/movies", moviesRoutes);
 app.use("/directors", directorRoutes);
-
+ 
 AppDataSource.initialize()
   .then(() => {
     console.log("Database connected!");
