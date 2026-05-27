@@ -11,3 +11,4 @@ router.put("/:id", validateMovie, updateMovie);
 router.delete("/:id", deleteMovie);
 
 export default router;
+ 

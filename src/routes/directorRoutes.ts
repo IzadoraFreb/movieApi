@@ -6,7 +6,7 @@ const router = Router();
 
 router.post("/", validateDirector, addDirector);
 router.get("/", getDirectors);
-router.get("/:id", getDirectorById);
+router.get("/:id", getDirectorById); 
 router.get("/:id/movies", getDirectorMovies);
 router.put("/:id", validateDirector, updateDirector);
 router.delete("/:id", deleteDirector);
