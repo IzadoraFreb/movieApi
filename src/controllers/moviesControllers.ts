@@ -9,6 +9,7 @@ export const getMovies = async (req: Request, res: Response) => {
   const movies = await movieRepository.find({ relations: { director: true } });
   res.json(movies);
 };
+
 // GET /movies/:id
 export const getMovieById = async (req: Request, res: Response) => {
   try {
