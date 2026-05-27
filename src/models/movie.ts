@@ -14,7 +14,7 @@ export class Movie {
 
   @Column()
   releaseYear!: number;
-
+ 
   @Column()
   genre!: string;
 

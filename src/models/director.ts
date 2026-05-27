@@ -11,4 +11,4 @@ export class Director {
 
   @OneToMany(() => Movie, movie => movie.director)
   movies!: Movie[];
-}
+} 
